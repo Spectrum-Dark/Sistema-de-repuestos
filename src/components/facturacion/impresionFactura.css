@@ -46,6 +46,9 @@
 @media print {
   /* Restablece los fondos y alturas para asegurar una correcta impresión sin cortes abruptos */
   html, body, #root { min-height: 0 !important; height: auto !important; background: #fff !important; }
+
+  /* El portal de impresión es hijo directo del body; elimina el layout de la aplicación para evitar páginas vacías. */
+  body > *:not(#area-impresion-factura) { display: none !important; }
   
   /* Oculta de forma predeterminada todos los elementos de la interfaz de usuario */
   body * { visibility: hidden !important; }
