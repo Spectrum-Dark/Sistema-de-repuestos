@@ -39,25 +39,23 @@
 .factura-impresion__observaciones { margin-top: 5mm; }
 .factura-impresion footer { margin-top: 7mm; text-align: center; }
 
-/* Configuración de la página predeterminada para impresión A4 vertical */
-@page { size: A4 portrait; margin: 14mm; }
-
 /* Reglas y media queries exclusivas para el momento de la impresión física o generación de PDF */
 @media print {
   /* Restablece los fondos y alturas para asegurar una correcta impresión sin cortes abruptos */
-  html, body, #root { min-height: 0 !important; height: auto !important; background: #fff !important; }
+  body.imprimiendo-factura,
+  body.imprimiendo-factura #root { min-height: 0 !important; height: auto !important; background: #fff !important; }
 
   /* El portal de impresión es hijo directo del body; elimina el layout de la aplicación para evitar páginas vacías. */
-  body > *:not(#area-impresion-factura) { display: none !important; }
+  body.imprimiendo-factura > *:not(#area-impresion-factura) { display: none !important; }
   
   /* Oculta de forma predeterminada todos los elementos de la interfaz de usuario */
-  body * { visibility: hidden !important; }
+  body.imprimiendo-factura * { visibility: hidden !important; }
   
   /* Hace visibles únicamente el área contenedora de la factura y sus elementos hijos */
-  #area-impresion-factura,
-  #area-impresion-factura * { visibility: visible !important; }
+  body.imprimiendo-factura #area-impresion-factura,
+  body.imprimiendo-factura #area-impresion-factura * { visibility: visible !important; }
   
-  #area-impresion-factura {
+  body.imprimiendo-factura #area-impresion-factura {
     display: block !important;
     position: absolute !important;
     inset: 0 auto auto 0 !important;

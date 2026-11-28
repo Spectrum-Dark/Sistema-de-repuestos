@@ -92,9 +92,12 @@ export default function ModalDetalleFactura({ factura, onCerrar }) {
     estilo.id = 'estilo-pagina-factura';
     estilo.textContent = reglaPagina;
     document.head.append(estilo);
-    window.addEventListener('afterprint', () => estilo.remove(), {
-      once: true,
-    });
+    const limpiarImpresion = () => {
+      estilo.remove();
+      document.body.classList.remove('imprimiendo-factura');
+    };
+    window.addEventListener('afterprint', limpiarImpresion, { once: true });
+    document.body.classList.add('imprimiendo-factura');
     window.print();
   };
 
